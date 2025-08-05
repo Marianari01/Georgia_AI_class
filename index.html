@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mariam's Personal Page</title>
+  <style>
+    :root {
+      --bg-color: #fefcea;
+      --text-color: #333;
+      --accent-color: #5D3FD3;
+      --button-bg: #ff4081;
+      --link-hover: #e73370;
+    }
+
+    body.dark-mode {
+      --bg-color: #1f1f1f;
+      --text-color: #f0f0f0;
+      --accent-color: #a98df4;
+      --button-bg: #bb86fc;
+      --link-hover: #985eff;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+      transition: background-color 0.5s, color 0.5s;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      color: var(--accent-color);
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin-top: 40px;
+      color: var(--text-color);
+      border-bottom: 2px solid #ddd;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    p, li {
+      font-size: 1.1em;
+      margin: 10px 0;
+    }
+
+    .intro-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .intro-section img {
+      width: 300px;
+      height: auto;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .intro-text {
+      max-width: 400px;
+      text-align: left;
+    }
+
+    a.button-link {
+      display: inline-block;
+      background-color: var(--button-bg);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      text-decoration: none;
+      margin-top: 10px;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+
+    a.button-link:hover {
+      background-color: var(--link-hover);
+    }
+
+    mark {
+      background-color: yellow;
+      padding: 2px 4px;
+      border-radius: 3px;
+    }
+
+    ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    ul li::before {
+      content: "✨ ";
+    }
+
+    iframe {
+      margin-top: 10px;
+      border: none;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 600px;
+      height: 300px;
+    }
+
+    /* Toggle Button Styling */
+    .mode-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      font-size: 1.8em;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      z-index: 1000;
+    }
+
+    .mode-toggle:hover {
+      transform: scale(1.2);
+    }
+
+    .mode-toggle span {
+      display: inline-block;
+      transition: opacity 0.3s, transform 0.5s ease;
+    }
+
+    .mode-toggle .sun {
+      opacity: 1;
+      transform: rotate(0deg);
+    }
+
+    .mode-toggle .moon {
+      opacity: 0;
+      transform: rotate(-90deg);
+    }
+
+    body.dark-mode .mode-toggle .sun {
+      opacity: 0;
+      transform: rotate(90deg);
+    }
+
+    body.dark-mode .mode-toggle .moon {
+      opacity: 1;
+      transform: rotate(0deg);
+    }
+
+    @media (max-width: 700px) {
+      .intro-section {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .intro-text {
+        text-align: center;
+      }
+
+      h1 {
+        font-size: 2em;
+      }
+
+      iframe {
+        height: 250px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🌗 Light/Dark Toggle -->
+  <div class="mode-toggle" onclick="toggleMode()" title="Switch theme">
+    <span class="sun">🌞</span>
+    <span class="moon">🌙</span>
+  </div>
+
+  <!-- 👋 Heading -->
+  <h1>👋 Hello, I'm Mariam!</h1>
+
+  <!-- 🐱 Picture + Bio Side by Side -->
+  <div class="intro-section">
+    <img src="https://welovecatz.hu/media/images/2023_03_gettyimages-160959234-1-1024x683.original.jpg" alt="Cute Cat">
+    <div class="intro-text">
+      <p>I'm a student majoring in <u>Biology</u>. I love painting, drawing, and dancing in my free time. 🙆‍♀️💃</p>
+    </div>
+  </div>
+
+  <!-- 🔗 Instagram Link -->
+  <h2>🖇 My Instagram</h2>
+  <p>
+    Check out my profile here:  
+    <a class="button-link" href="https://www.instagram.com/mariam__gachechiladze/" target="_blank">
+      🔗 Visit <mark>Instagram</mark>
+    </a>
+  </p>
+
+  <!-- 🎶 Song -->
+  <h2>🎶 My Favorite Song</h2>
+  <div>
+    <p>I really like <strong>"Hollow"</strong> by <u>Stray Kids</u>.</p>
+    <p>The beat is energetic, the lyrics are deep, and the vibe is <i>unforgettable</i>.</p>
+  </div>
+
+  <!-- 🧠 Interests -->
+  <h2>🧠 I'm Into...</h2>
+  <ul>
+    <li>Painting</li>
+    <li>Dancing</li>
+    <li>Philosophy</li>
+    <li>Writing</li>
+    <li>Watching anime</li>
+    <li>Having picnics with my friends</li>
+  </ul>
+
+  <!-- 💬 Chat -->
+  <h2>👀 Try Chatting with Me!</h2>
+  <p>This is my interactive chatbot. Ask me anything below! 💬</p>
+  <iframe src="https://landbot.online/v3/H-3074072-RFP6KJC0XELIHE5L/index.html"></iframe>
+
+  <script>
+    function toggleMode() {
+      document.body.classList.toggle("dark-mode");
+    }
+  </script>
+
+</body>
+</html>
+
+  
+ 
